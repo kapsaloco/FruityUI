@@ -1,0 +1,104 @@
+@layer accessibility {
+  @media not (forced-colors: active) {
+    body[data-reference-wallpaper] {
+      background-image:
+        linear-gradient(180deg, rgb(220 245 255 / 23%), rgb(221 247 255 / 39%)),
+        url('../assets/frutiger-aero-wallpaper.jpg');
+      background-position: center;
+      background-size: cover;
+      background-attachment: fixed;
+    }
+  }
+}
+
+@layer app {
+  @media not ((forced-colors: active) or (prefers-reduced-transparency: reduce) or (prefers-contrast: more)) {
+    [data-reference-wallpaper] .reference-header > .preview-nav {
+      background: linear-gradient(180deg, rgb(244 253 255 / 84%), rgb(215 245 255 / 68%));
+      border-color: rgb(246 253 255 / 82%);
+      box-shadow: inset 0 1px 0 rgb(255 255 255 / 75%), 0 3px 12px rgb(34 111 149 / 16%);
+      backdrop-filter: blur(10px);
+    }
+    [data-reference-wallpaper] .reference-header > :is(h1, p),
+    [data-reference-wallpaper] .reference-category > h2 {
+      color: #123b56;
+      text-shadow: 0 1px 2px #effcff, 0 0 7px rgb(235 250 255 / 95%), 0 0 16px rgb(227 248 255 / 64%);
+    }
+  }
+  .reference-background-option {
+    margin-inline-start: auto;
+    padding-inline: var(--fr-space-2);
+  }
+  .preview.reference {
+    max-width: 1160px;
+    grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+    gap: var(--fr-space-5);
+    align-items: start;
+  }
+  .reference-header { grid-column: 1 / -1; }
+  .reference-sidebar {
+    position: sticky;
+    top: var(--fr-space-4);
+    max-block-size: calc(100dvh - 2 * var(--fr-space-4));
+    overflow-y: auto;
+    display: grid;
+    gap: var(--fr-space-2);
+  }
+  .reference-index {
+    display: grid;
+    gap: var(--fr-space-2) var(--fr-space-3);
+    padding-block: var(--fr-space-2);
+  }
+  .reference-index > div > a { font-weight: 600; }
+  .reference-index ul {
+    list-style: none;
+    margin: var(--fr-space-1) 0 0;
+    padding-inline-start: var(--fr-space-2);
+  }
+  .reference-index li a { display: block; padding-block: 2px; }
+  .reference-content, .reference-category {
+    display: grid;
+    min-width: 0;
+    gap: var(--fr-space-4);
+  }
+  .reference-content { gap: var(--fr-space-6); }
+  .reference-workflow { justify-self: center; }
+  .reference-content :is([data-component-title], h2, #latest-title, #new-title, #aero-glass-rows) {
+    scroll-margin-top: var(--fr-space-4);
+  }
+  .reference-category > section:has(.fr-glass-select [aria-expanded="true"]) {
+    position: relative;
+    z-index: 6;
+  }
+  /* Keep moving highlights inside their examples when the viewport narrows. */
+  .reference-content .fr-meter { contain: paint; }
+  .reference-content .fr-tabs__list { overflow: clip; overflow-clip-margin: 5px; }
+  .reference-swatches {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+    gap: var(--fr-space-3);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .reference-swatches span {
+    display: block;
+    block-size: 2.25rem;
+    background: var(--reference-color);
+    border: 1px solid var(--fr-border);
+    border-radius: var(--fr-radius-control);
+  }
+  .reference-markup pre {
+    overflow: auto;
+    max-block-size: 18rem;
+    margin: 0;
+    padding: var(--fr-space-3);
+    background: var(--fr-surface-well);
+  }
+  .reference-markup .fr-disclosure__body { display: grid; }
+  @media (max-width: 760px) {
+    .preview.reference { grid-template-columns: minmax(0, 1fr); }
+    .reference-sidebar { position: static; max-block-size: none; }
+    .reference-index { grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); }
+  }
+}

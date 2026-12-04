@@ -1,0 +1,16 @@
+@media (forced-colors: none) and ((prefers-contrast: more) or (prefers-reduced-transparency: reduce)) {
+  .fr-list-row--selectable.fr-list-row--aero[aria-pressed="true"] {
+    background: var(--fr-success-surface);
+    border-color: var(--fr-success-border);
+    box-shadow: inset 3px 0 var(--fr-success);
+  }
+}
+
+@media (forced-colors: active) {
+  .fr-list-row--selectable[aria-pressed="true"] {
+    border-color: Highlight;
+    color: HighlightText;
+    background: Highlight;
+    box-shadow: none;
+  }
+}

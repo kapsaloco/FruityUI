@@ -1,0 +1,48 @@
+{
+  "name": "@kapsaloco/fruityui",
+  "version": "1.2.0",
+  "description": "Frutiger Aero styles and browser interactions for the Fruity Suite",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kapsaloco/FruityUI.git"
+  },
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "files": [
+    "dist/",
+    "src/styles/fruity/**/*.css",
+    "src/assets/",
+    "CHANGELOG.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./styles.css": {
+      "types": "./dist/styles.d.ts",
+      "default": "./src/styles/fruity/v1.1.3/index.css"
+    },
+    "./version": {
+      "types": "./dist/version.d.ts",
+      "default": "./dist/version.js"
+    },
+    "./assets/fruity-file.svg": "./src/assets/fruity-file.svg",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "dev": "vite --open /showcase/v1.2.0/fruity.html",
+    "typecheck": "tsc",
+    "build:package": "tsc -p tsconfig.package.json && node scripts/build-package.mjs",
+    "build:showcase": "node showcase/build-offline.mjs",
+    "build": "npm run typecheck && npm run build:package && npm run build:showcase",
+    "prepare": "npm run build:package"
+  },
+  "devDependencies": {
+    "typescript": "~6.0.3",
+    "vite": "^8.0.16"
+  }
+}
