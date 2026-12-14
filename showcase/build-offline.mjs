@@ -16,6 +16,8 @@ const pages = [
   'v1.1.3/workflow.html',
   'v1.2.0/fruity.html',
   'v1.2.0/workflow.html',
+  'v1.3.0/fruity.html',
+  'v1.3.0/new.html',
 ];
 
 for (const page of pages) {

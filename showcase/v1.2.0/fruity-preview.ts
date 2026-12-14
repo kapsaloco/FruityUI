@@ -1,6 +1,4 @@
 import { initFruity, showFruityToast } from '../../src/styles/fruity/v1.1.3/components';
-import { FRUITY_UI_LABEL } from '../version';
-document.querySelectorAll('[data-fruity-ui-version]').forEach(node => { node.textContent = FRUITY_UI_LABEL; });
 const dispose = initFruity();
 const controller = new AbortController();
 const { signal } = controller;

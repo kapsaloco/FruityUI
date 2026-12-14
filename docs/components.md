@@ -1,6 +1,19 @@
 # FruityUI component contracts
 
-Use the [package imports](integration.md) and run the [interactive showcase](../showcase/v1.2.0/fruity.html) with Vite or open the offline build. Initialize after the markup is available, once per mounted root, and dispose before remounting.
+Use the [package imports](integration.md) and run the [interactive showcase](../showcase/v1.3.0/fruity.html) with Vite or open the offline build. Initialize after the markup is available, once per mounted root, and dispose before remounting.
+
+## New in 1.3.0
+
+The [new components page](../showcase/v1.3.0/new.html) has live examples, copyable markup, and an HTTP workflow.
+
+| Component | Integration |
+| --- | --- |
+| Attached tabs | Add `fr-tabs__list--attached` to the tab list and `fr-tab-panel--attached` to each `fr-tabs__panel`. Pair tabs and panels with their ARIA attributes and call `initFruity()`. |
+| Vertical green selector | Use `fr-segments fr-segments--vertical-green` with a legend and a `fr-segments__vertical-track`. Place up to three `fr-segment` labels in the track. Each label contains a native radio and a text span. Give the radios a shared name and check the initial option. |
+| Underlined options | Add `fr-segments--underline` to `fr-segments` and use native radios for the options. |
+| Centered dropdown | Add `fr-glass-select__trigger--centered` to the glass trigger and initialize its native select with `enhanceSelect()`. Use `fr-request-composer` and `fr-request-address` for the method, URL, and submit action. |
+| Key/value rows | Place `fr-key-value-row` entries in `fr-key-value-list`. Each row contains an enable checkbox using `fr-choice--chip`, two labeled inputs, and an action. The app supplies row actions and validation. |
+| HTTP response viewer | Use `fr-http-viewer` for status and size metrics, tabs, a body pane, and a header definition list. The app supplies the response data and display options. |
 
 ## New in 1.1.3
 
@@ -75,7 +88,7 @@ isn't clear from the result.
 </div>
 ```
 
-See the [interactive showcase](../showcase/v1.2.0/fruity.html) and its
+See the [interactive showcase](../showcase/v1.3.0/fruity.html) and its
 [offline build instructions](../showcase/README.md).
 
 ## Earlier components

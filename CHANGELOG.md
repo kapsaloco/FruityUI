@@ -1,5 +1,12 @@
 # FruityUI changelog
 
+## 1.3.0
+
+- Added attached tabs, a sliding vertical green radio selector, and compact underlined options as opt-in variants.
+- Added a centered glass dropdown and a request composer example.
+- Added an editable key/value row example with shared green checkboxes, aligned actions, and a compact focus treatment.
+- Added examples for an HTTP response viewer and a test request picker, plus an offline HTTP workflow with fixture data.
+
 ## 1.2.0
 
 - Established the official standalone FruityUI repository as the source for shared Fruity Suite components, assets, and release history.

@@ -1,0 +1,107 @@
+<section class="fr-panel fr-panel--glass preview-stack" aria-labelledby="request-picker-title" data-category="navigation-components">
+  <h3 class="fr-subheading" id="request-picker-title" data-component-title>Vertical green selector and test request picker</h3>
+  <p class="fr-help">Pick a fixture to fill the <a href="#request-composer-title">request composer</a>.</p>
+  <fieldset class="fr-segments fr-segments--vertical-green" id="request-picker">
+    <legend class="fr-legend">Fixture</legend>
+    <div class="fr-segments__vertical-track">
+      <label class="fr-segment"><input type="radio" name="fixture" value="status" checked><span>Status check</span></label>
+      <label class="fr-segment"><input type="radio" name="fixture" value="echo"><span>Echo request</span></label>
+      <label class="fr-segment"><input type="radio" name="fixture" value="missing"><span>Missing resource</span></label>
+    </div>
+  </fieldset>
+</section>
+
+<section class="fr-panel fr-panel--glass preview-stack" aria-labelledby="request-composer-title" data-category="form-components">
+  <h3 class="fr-subheading" id="request-composer-title" data-component-title>Request composer and centered dropdown</h3>
+  <p class="fr-help">Send a request to preview the response using local fixture data.</p>
+  <form class="fr-request-composer" id="request-form">
+    <div class="fr-request-address fr-well">
+      <div class="fr-field">
+        <span class="fr-sr-only" id="request-method-label">Method</span>
+        <select class="fr-select" id="request-method" aria-labelledby="request-method-label">
+          <option>GET</option><option>POST</option><option>PUT</option><option>DELETE</option>
+        </select>
+        <div class="fr-glass-select" id="request-method-control" hidden>
+          <button class="fr-button fr-glass-select__trigger fr-glass-select__trigger--centered" id="request-method-trigger"
+            aria-haspopup="listbox" aria-expanded="false" aria-controls="request-method-menu"
+            aria-labelledby="request-method-label request-method-value" type="button">
+            <span id="request-method-value"></span><span aria-hidden="true">▾</span>
+          </button>
+          <div class="fr-glass-select__menu" id="request-method-menu" role="listbox" aria-labelledby="request-method-label" hidden></div>
+        </div>
+      </div>
+      <input class="fr-input" id="request-url" type="url" aria-label="Request URL" value="https://example.test/status" required>
+    </div>
+    <button type="submit" class="fr-button fr-button--primary fr-button--request-send">Send</button>
+  </form>
+</section>
+
+<section class="fr-panel fr-panel--glass preview-stack" aria-labelledby="request-headers-title" data-category="form-components">
+  <h3 class="fr-subheading" id="request-headers-title" data-component-title>Editable key/value rows</h3>
+  <div class="fr-key-value-list fr-glass-scrollbar" id="request-headers">
+    <div class="fr-key-value-row" role="group" aria-label="Request header">
+      <label class="fr-choice fr-choice--chip"><input type="checkbox" aria-label="Include header" checked></label>
+      <input class="fr-input" aria-label="Header name" placeholder="Name" value="Accept">
+      <input class="fr-input" aria-label="Header value" placeholder="Value" value="application/json">
+      <button type="button" class="fr-button fr-button--compact fr-button--danger-hover">Remove</button>
+    </div>
+  </div>
+  <div><button type="button" class="fr-button fr-button--compact" id="add-header">Add header</button></div>
+</section>
+
+<section class="fr-panel fr-panel--glass preview-stack" aria-labelledby="http-response-title" data-category="feedback-components">
+  <h3 class="fr-subheading" id="http-response-title" data-component-title tabindex="-1">HTTP response viewer</h3>
+  <div class="fr-http-viewer">
+    <div class="fr-http-metrics" id="response-metrics" role="status">
+      <span class="fr-status" id="response-status">Ready</span>
+      <span class="fr-help" id="response-size">Send a request to preview the response.</span>
+    </div>
+    <div class="fr-tabs" data-fr-tabs>
+      <div class="fr-tabs__list fr-tabs__list--attached" role="tablist" aria-label="Response">
+        <button class="fr-tab" type="button" id="response-body-tab" role="tab" aria-selected="true" aria-controls="response-body-panel">Body</button>
+        <button class="fr-tab" type="button" id="response-headers-tab" role="tab" aria-selected="false" aria-controls="response-headers-panel" tabindex="-1">Headers</button>
+      </div>
+      <div class="fr-tabs__panel fr-panel fr-tab-panel--attached fr-http-pane" id="response-body-panel"
+        role="tabpanel" aria-labelledby="response-body-tab" tabindex="0">
+        <div class="fr-http-tools">
+          <fieldset class="fr-segments fr-segments--underline" id="response-format" disabled>
+            <legend class="fr-sr-only">Display format</legend>
+            <label class="fr-segment"><input type="radio" name="format" value="pretty" checked><span>Pretty</span></label>
+            <label class="fr-segment"><input type="radio" name="format" value="raw"><span>Raw</span></label>
+          </fieldset>
+        </div>
+        <pre class="fr-glass-scrollbar fr-mono" id="response-body">No response yet.</pre>
+      </div>
+      <div class="fr-tabs__panel fr-panel fr-tab-panel--attached" id="response-headers-panel"
+        role="tabpanel" aria-labelledby="response-headers-tab" tabindex="0" hidden>
+        <p class="fr-help" id="response-headers-empty">No headers yet.</p>
+        <dl class="fr-http-headers" id="response-headers" hidden></dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="fr-panel fr-panel--glass preview-stack" aria-labelledby="attached-tabs-title" data-category="navigation-components">
+  <h3 class="fr-subheading" id="attached-tabs-title" data-component-title>Attached tabs</h3>
+  <div class="fr-tabs" data-fr-tabs>
+    <div class="fr-tabs__list fr-tabs__list--attached" role="tablist" aria-label="Workspace">
+      <button class="fr-tab" type="button" id="attached-overview-tab" role="tab" aria-selected="true" aria-controls="attached-overview">Overview</button>
+      <button class="fr-tab" type="button" id="attached-details-tab" role="tab" aria-selected="false" aria-controls="attached-details" tabindex="-1">Details</button>
+    </div>
+    <div class="fr-tabs__panel fr-panel fr-tab-panel--attached" id="attached-overview" role="tabpanel" aria-labelledby="attached-overview-tab" tabindex="0">
+      <p>Workspace overview.</p>
+    </div>
+    <div class="fr-tabs__panel fr-panel fr-tab-panel--attached" id="attached-details" role="tabpanel" aria-labelledby="attached-details-tab" tabindex="0" hidden>
+      <p>Workspace details.</p>
+    </div>
+  </div>
+</section>
+
+<section class="fr-panel fr-panel--glass preview-stack" aria-labelledby="underlined-options-title" data-category="navigation-components">
+  <h3 class="fr-subheading" id="underlined-options-title" data-component-title>Underlined options</h3>
+  <fieldset class="fr-segments fr-segments--underline">
+    <legend class="fr-sr-only">Display density</legend>
+    <label class="fr-segment"><input type="radio" name="display-density" checked><span>Compact</span></label>
+    <label class="fr-segment"><input type="radio" name="display-density"><span>Comfortable</span></label>
+  </fieldset>
+</section>

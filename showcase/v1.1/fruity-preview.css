@@ -5,7 +5,7 @@
   .preview-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
   .preview-nav { display: flex; flex-wrap: wrap; gap: 4px; padding: 5px; border: 1px solid #70b3d1; border-radius: 9px; background: rgb(239 252 255 / 85%); }
   .preview-nav a { padding: 8px 12px; border-radius: 5px; text-decoration: none; }
-  .preview-nav a:hover { background: #d4f3ff; }
+  .preview-nav a:not(.fr-button):hover { background: #d4f3ff; }
   .preview-nav a[aria-current="page"] { background: #075d91; color: #fff; font-weight: 600; }
   @media (forced-colors: active) {
     .preview-nav a[aria-current="page"] { background: Highlight; color: HighlightText; }

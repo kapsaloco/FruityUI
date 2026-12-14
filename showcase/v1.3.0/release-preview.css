@@ -1,0 +1,6 @@
+@layer app {
+  .release-new {
+    margin-inline-start: var(--fr-space-2);
+    vertical-align: middle;
+  }
+}

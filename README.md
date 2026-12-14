@@ -2,11 +2,11 @@
 
 FruityUI is a Frutiger Aero design system for vanilla HTML, CSS, and TypeScript. It provides glossy controls, glass surfaces, window chrome, and browser-side interactions. This repository owns the shared implementation and release history.
 
-The [component showcase](showcase/v1.2.0/fruity.html) demonstrates the library's markup and behavior. Run `npm run dev` for the live showcase, or build it and open `dist-showcase/offline/v1.2.0/fruity.html` in a browser. Keep the offline directory together to preserve the workflow and archive links.
+The [component showcase](showcase/v1.3.0/fruity.html) demonstrates the library's markup and behavior. Run `npm run dev` for the live showcase, or build it and open `dist-showcase/offline/v1.3.0/fruity.html` in a browser. Keep the offline directory together to preserve the workflow and archive links.
 
 ## Install
 
-With a local package archive, run `npm install ../path/to/kapsaloco-fruityui-1.2.0.tgz` from your app. Build the archive in this repository with `npm ci` and `npm pack`. Once the matching GitHub tag is published, apps can pin it with `npm install github:kapsaloco/FruityUI#v1.2.0`. Commit the app's lockfile.
+With a local package archive, run `npm install ../path/to/kapsaloco-fruityui-1.3.0.tgz` from your app. Build the archive in this repository with `npm ci` and `npm pack`. Once the matching GitHub tag is published, apps can pin it with `npm install github:kapsaloco/FruityUI#v1.3.0`. Commit the app's lockfile.
 
 ```ts
 import '@kapsaloco/fruityui/styles.css';
