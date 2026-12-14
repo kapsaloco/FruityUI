@@ -1,9 +1,12 @@
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build } from 'vite';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
+const output = new URL('../dist-showcase/offline/', import.meta.url);
+const { version } = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
+const currentPage = `v${version}/fruity.html`;
 const pages = [
   'v1.0/fruity.html',
   'v1.0/workflow.html',
@@ -19,6 +22,10 @@ const pages = [
   'v1.3.0/fruity.html',
   'v1.3.0/new.html',
 ];
+
+if (!pages.includes(currentPage)) {
+  throw new Error('Missing showcase for package version ' + version);
+}
 
 for (const page of pages) {
   const name = 'showcase/' + page;
@@ -67,8 +74,22 @@ for (const page of pages) {
     throw new Error('An external dependency remains in ' + page);
   }
 
-  const destination = new URL('../dist-showcase/offline/' + page, import.meta.url);
+  const destination = new URL(page, output);
   await mkdir(dirname(fileURLToPath(destination)), { recursive: true });
   await writeFile(destination, standalone, 'utf8');
   console.log('Built offline showcase: dist-showcase/offline/' + page);
 }
+
+await writeFile(new URL('index.html', output), `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="refresh" content="0; url=./${currentPage}">
+  <title>FruityUI showcase</title>
+</head>
+<body>
+  <a href="./${currentPage}">Open the FruityUI showcase</a>
+</body>
+</html>
+`, 'utf8');
