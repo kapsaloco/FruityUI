@@ -2,7 +2,9 @@
 
 FruityUI is a Frutiger Aero design system for vanilla HTML, CSS, and TypeScript. It provides glossy controls, glass surfaces, window chrome, and browser-side interactions. This repository owns the shared implementation and release history.
 
-The [component showcase](showcase/v1.3.0/fruity.html) demonstrates the library's markup and behavior. Run `npm run dev` for the live showcase, or build it and open `dist-showcase/offline/v1.3.0/fruity.html` in a browser. Keep the offline directory together to preserve the workflow and archive links.
+[Browse the live FruityUI showcase](https://kapsaloco.github.io/FruityUI/) to try the components, copy example markup, and explore previous versions.
+
+Run `npm run dev` to preview the showcase locally, or build it and open `dist-showcase/offline/v1.3.0/fruity.html` in a browser. Keep the offline directory together to preserve the workflow and archive links.
 
 ## Install
 
