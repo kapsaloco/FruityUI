@@ -1,5 +1,11 @@
 # FruityUI changelog
 
+## 1.3.2
+
+- Renamed the npm package from `@kapsaloco/fruityui` to `fruityui`.
+- Refreshed the README with a centered header, status badges, quick links, and showcase screenshots for both GitHub and npm.
+- Fixed offline showcase bundling by removing `sideEffects` from `package.json`.
+
 ## 1.3.1
 
 - Prepared `@kapsaloco/fruityui` for public release on npm with package metadata (`publishConfig`, `sideEffects`, `keywords`, `homepage`, and `bugs`).

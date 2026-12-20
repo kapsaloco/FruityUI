@@ -4,13 +4,13 @@
 
 | Import | Use |
 | --- | --- |
-| `@kapsaloco/fruityui/styles.css` | Load once before the app stylesheet. CSS layers preserve defaults, overrides, and accessibility rules. |
-| `@kapsaloco/fruityui` | Named functions `initFruity`, `bindFruityCopy`, `showFruityToast`, `enhanceSelect`, `bindSaturationValue`, `paintSaturationValue`, and `bindHueKeyboard`. |
-| `@kapsaloco/fruityui/version` | `FRUITY_UI_VERSION` is the package version and `FRUITY_UI_LABEL` prefixes it with `v`. |
-| `@kapsaloco/fruityui/assets/fruity-file.svg` | Shared illustrative file icon. Import the URL with Vite or resolve it from CSS using the same package path. |
+| `fruityui/styles.css` | Load once before the app stylesheet. CSS layers preserve defaults, overrides, and accessibility rules. |
+| `fruityui` | Named functions `initFruity`, `bindFruityCopy`, `showFruityToast`, `enhanceSelect`, `bindSaturationValue`, `paintSaturationValue`, and `bindHueKeyboard`. |
+| `fruityui/version` | `FRUITY_UI_VERSION` is the package version and `FRUITY_UI_LABEL` prefixes it with `v`. |
+| `fruityui/assets/fruity-file.svg` | Shared illustrative file icon. Import the URL with Vite or resolve it from CSS using the same package path. |
 
 ```ts
-import fileIconUrl from '@kapsaloco/fruityui/assets/fruity-file.svg';
+import fileIconUrl from 'fruityui/assets/fruity-file.svg';
 document.querySelector<HTMLImageElement>('.fr-file-icon')!.src = fileIconUrl;
 ```
 
