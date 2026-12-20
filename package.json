@@ -25,9 +25,6 @@
   "publishConfig": {
     "access": "public"
   },
-  "sideEffects": [
-    "**/*.css"
-  ],
   "files": [
     "dist/",
     "src/styles/fruity/**/*.css",
