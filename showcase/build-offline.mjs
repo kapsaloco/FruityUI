@@ -6,7 +6,6 @@ import { build } from 'vite';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const output = new URL('../dist-showcase/offline/', import.meta.url);
 const { version } = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
-const currentPage = `v${version}/fruity.html`;
 const pages = [
   'v1.0/fruity.html',
   'v1.0/workflow.html',
@@ -22,6 +21,9 @@ const pages = [
   'v1.3.0/fruity.html',
   'v1.3.0/new.html',
 ];
+const exactPage = `v${version}/fruity.html`;
+const minorBasePage = `v${version.replace(/\.\d+$/, '.0')}/fruity.html`;
+const currentPage = pages.includes(exactPage) ? exactPage : minorBasePage;
 
 if (!pages.includes(currentPage)) {
   throw new Error('Missing showcase for package version ' + version);

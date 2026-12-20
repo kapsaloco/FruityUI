@@ -1,5 +1,11 @@
 # FruityUI changelog
 
+## 1.3.1
+
+- Prepared `@kapsaloco/fruityui` for public release on npm with package metadata (`publishConfig`, `sideEffects`, `keywords`, `homepage`, and `bugs`).
+- Removed the dev-only `engines.node` constraint from the published manifest so browser consumers on other Node.js versions do not receive engine warnings.
+- Updated installation documentation for npm and added a GitHub Actions release workflow for npm publishing with provenance.
+
 ## 1.3.0
 
 - Added attached tabs, a sliding vertical green radio selector, and compact underlined options as opt-in variants.

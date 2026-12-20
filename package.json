@@ -1,16 +1,33 @@
 {
   "name": "@kapsaloco/fruityui",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "description": "Frutiger Aero styles and browser interactions for the Fruity Suite",
+  "author": "Kapsaloco",
   "license": "MIT",
   "type": "module",
+  "homepage": "https://kapsaloco.github.io/FruityUI/",
+  "bugs": {
+    "url": "https://github.com/kapsaloco/FruityUI/issues"
+  },
   "repository": {
     "type": "git",
-    "url": "https://github.com/kapsaloco/FruityUI.git"
+    "url": "git+https://github.com/kapsaloco/FruityUI.git"
   },
-  "engines": {
-    "node": "^20.19.0 || >=22.12.0"
+  "keywords": [
+    "frutiger-aero",
+    "design-system",
+    "ui",
+    "css",
+    "components",
+    "glassmorphism",
+    "vanilla"
+  ],
+  "publishConfig": {
+    "access": "public"
   },
+  "sideEffects": [
+    "**/*.css"
+  ],
   "files": [
     "dist/",
     "src/styles/fruity/**/*.css",
